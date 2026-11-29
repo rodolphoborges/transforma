@@ -1,5 +1,20 @@
 # Radar de Integridade Assistencial
 
+## Endereços
+
+| Endereço | O que é |
+|---|---|
+| https://apresentacao.radarintegridade.com/ | Apresentação à banca (15 slides), protegida por senha. Publicada a partir de `docs/` deste repositório. |
+| https://radarintegridade.com/ | Site público do projeto (repositório [`radar-site`](https://github.com/rodolphoborges/radar-site)); destino do QR code do slide 15. |
+| https://radarintegridade.com/dashboard/ | Protótipo do Radar com dados fictícios. |
+| `https://radar-unimed-live.rodolphoborgesmarkovsky.workers.dev/join?room=…` | Radar Live (celular da plateia). Sala temporária criada a cada apresentação; o link aparece no QR do slide 1. |
+
+O endereço antigo `rodolphoborges.github.io/transforma/` redireciona para `https://apresentacao.radarintegridade.com/`.
+
+**Domínio:** o arquivo `docs/CNAME` (com `apresentacao.radarintegridade.com`) liga o Pages ao subdomínio; não apague. O DNS (GoDaddy) tem `CNAME apresentacao → rodolphoborges.github.io` e o HTTPS é forçado em Settings → Pages. Detalhes do DNS no README do `radar-site`.
+
+**Atualizar a apresentação:** gere um novo `docs/payload.bin` cifrado com a mesma senha já distribuída e faça commit **somente** desse arquivo; o Pages publica em cerca de 1 minuto. O histórico abaixo descreve como a arquitetura chegou até aqui.
+
 Este repositório é público, mas **a apresentação não deve ser armazenada aqui em texto aberto**.
 
 ## Arquitetura de acesso
@@ -46,7 +61,7 @@ Implantação: use os pacotes **Radar-Unimed-V10-Live.zip** (apresentação e Wo
 
 1. Implante o Worker `radar-unimed-live` como serviço **separado** e defina o secret Cloudflare `RADAR_LIVE_HOST_KEY` (não utilize `RADAR_PASSWORD`).
 2. Gere um **novo** `docs/payload.bin` a partir da V10 e atualize somente esse arquivo no GitHub.
-3. Abra o Pages, desbloqueie a apresentação, entre no Modo Apresentador e inicie o Radar Live informando URL do Worker e chave do apresentador.
+3. Abra https://apresentacao.radarintegridade.com/, desbloqueie a apresentação, entre no Modo Apresentador e inicie o Radar Live informando URL do Worker e chave do apresentador.
 4. O QR exibido no slide inicial contém o convite de uma sala temporária; participantes entram no celular em posição vertical, sem acesso às notas do apresentador.
 
 Atenção: ativar o Pages **não** implanta automaticamente o Worker. O repositório pode já conter um `payload.bin` de versão anterior; verifique se foi atualizado antes de usar a V10. O QR concede acesso a quem possuir o convite e, por isso, não substitui autenticação individual.

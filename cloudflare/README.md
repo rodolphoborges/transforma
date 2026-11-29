@@ -4,7 +4,7 @@ Este diretório contém **somente o serviço de sincronização**, sem os slides
 
 ## Arquitetura
 
-- `docs/index.html`: entrada protegida por senha no GitHub Pages.
+- `docs/index.html`: entrada protegida por senha no GitHub Pages, publicada em https://apresentacao.radarintegridade.com/.
 - `docs/payload.bin`: apresentação cifrada, gerada localmente, nunca em claro no repositório.
 - `cloudflare/src/index.js`: Worker de sessões temporárias (WebSockets + Durable Object), com uma página pública de informações complementares para o celular.
 - `.github/workflows/deploy-radar-live.yml`: publicação do Worker a cada mudança em `cloudflare/**`, ou manualmente pelo GitHub Actions.
@@ -22,7 +22,7 @@ Este diretório contém **somente o serviço de sincronização**, sem os slides
 
 ## Uso durante a apresentação
 
-1. Abra o GitHub Pages e desbloqueie a apresentação V10.
+1. Abra https://apresentacao.radarintegridade.com/ e desbloqueie a apresentação.
 2. Ative `Apresentador`, abra o telão e informe no painel Radar Live a URL do Worker e a chave do apresentador.
 3. Inicie uma sessão e exiba o QR code no primeiro slide.
 4. Os participantes entram na página vertical. Os dados de cada slide são transmitidos automaticamente, inclusive para quem entrar após o início.
